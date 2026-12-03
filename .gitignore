@@ -1,0 +1,7 @@
+.env
+*.log
+node_modules/
+data/
+tests/results/tmp/
+.DS_Store
+.run/

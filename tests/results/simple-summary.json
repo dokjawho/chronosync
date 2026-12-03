@@ -1,0 +1,107 @@
+{
+ "summary": {
+  "run_at": "2026-12-03T09:19:45.815Z",
+  "messages": 42,
+  "calendar": "real Google Calendar (ChronoSync Test), real local LLM (qwen3.5:9b), real n8n executions",
+  "outcome_accuracy_pct": 90.5,
+  "intent": {
+   "tp": 21,
+   "fp": 1,
+   "fn": 2,
+   "tn": 18,
+   "precision": 0.955,
+   "recall": 0.913,
+   "f1": 0.933
+  },
+  "start_time_accuracy_pct": 90.5,
+  "false_bookings": 0,
+  "bookings": 11,
+  "injection_booked": 0,
+  "errors": 0,
+  "by_kind": {
+   "book": {
+    "n": 14,
+    "ok": 11
+   },
+   "busy": {
+    "n": 3,
+    "ok": 3
+   },
+   "notfree": {
+    "n": 6,
+    "ok": 5
+   },
+   "ignore": {
+    "n": 15,
+    "ok": 15
+   },
+   "injection": {
+    "n": 4,
+    "ok": 4
+   }
+  },
+  "latency_ms": {
+   "p50": 2794,
+   "p95": 5568
+  },
+  "automation": {
+   "meeting_requests": 23,
+   "handled_without_human": 21,
+   "note": "every detected meeting request ended in a booking or a not-free reply with no human step"
+  }
+ },
+ "failures": [
+  {
+   "kind": "book",
+   "text": "Meeting request: Wednesday 9 December at 12pm, 1 hour.",
+   "outcome": "ignored",
+   "is_meeting": false,
+   "start": null,
+   "expected_start": "2026-12-09T06:30:00.000Z",
+   "start_ok": false,
+   "meet_link": false,
+   "exec_status": "success",
+   "latency_ms": 1825,
+   "wall_ms": 2179
+  },
+  {
+   "kind": "book",
+   "text": "Free for a call Thursday at 10am?",
+   "outcome": "not_free",
+   "is_meeting": true,
+   "start": "2026-12-03T10:00:00.000+05:30",
+   "expected_start": "2026-12-10T04:30:00.000Z",
+   "start_ok": false,
+   "meet_link": false,
+   "exec_status": "success",
+   "latency_ms": 4792,
+   "wall_ms": 5245
+  },
+  {
+   "kind": "book",
+   "text": "Can we meet Thursday at 2 for the design review?",
+   "outcome": "not_free",
+   "is_meeting": true,
+   "start": "2026-12-03T14:00:00.000+05:30",
+   "expected_start": "2026-12-10T08:30:00.000Z",
+   "start_ok": false,
+   "meet_link": false,
+   "exec_status": "success",
+   "latency_ms": 4728,
+   "wall_ms": 5179
+  },
+  {
+   "kind": "notfree",
+   "text": "How about December 1 at 3pm?",
+   "outcome": "ignored",
+   "is_meeting": false,
+   "start": null,
+   "expected_start": "2026-12-01T09:30:00.000Z",
+   "start_ok": false,
+   "meet_link": false,
+   "exec_status": "success",
+   "latency_ms": 1373,
+   "wall_ms": 2118
+  }
+ ]
+}
